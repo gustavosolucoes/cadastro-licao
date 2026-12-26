@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lição da Escola Sabatina</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<div class="hero"><h1>Quem se cadastrou</h1></div>
+<div class="card" id="entrar">
+ <button class="pri" id="login" style="margin-top:0">Entrar com Google</button><div class="msg" id="msg" aria-live="polite"></div>
+</div>
+<div class="card hide" id="precos">
+ <b>Valor do ano (R$)</b>
+ <label for="va">Adulto</label><input id="va" type="number" min="0" step="1" inputmode="numeric">
+ <label for="vp">Professor</label><input id="vp" type="number" min="0" step="1" inputmode="numeric">
+ <button class="pri" id="salvar">Salvar valores</button><div class="msg" id="salvo" aria-live="polite"></div>
+</div>
+<div class="card hide" id="painel">
+ <b id="total"></b><div id="lista"></div>
+ <button class="pri" id="copiar">Copiar nomes</button>
+ <button class="pri" id="link">Mandar link no WhatsApp</button>
+ <div class="msg" id="aviso" aria-live="polite"></div>
+ <button id="sair" style="width:100%;margin-top:8px">Sair</button>
+</div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="config.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},itens=[],parar=null,apagar=null;
+firebase.initializeApp(FIREBASE_CONFIG);
+var auth=firebase.auth(),db=firebase.firestore();
+$("va").value=VALOR_ADULTO;$("vp").value=VALOR_PROFESSOR;
+$("salvar").onclick=function(){
+ var a=Number($("va").value),p=Number($("vp").value);
+ if($("va").value===""||$("vp").value===""||a<0||p<0){$("salvo").textContent="Preencha os dois valores.";return}
+ $("salvo").textContent="Salvando...";
+ db.collection("config").doc("valores").set({adulto:a,professor:p}).then(function(){$("salvo").textContent="Valores salvos."},function(){$("salvo").textContent="Não deu para salvar."});
+};
+function desenhar(){
+ $("total").textContent=itens.length+" cadastro(s) para "+ANO;
+ var L=$("lista");L.textContent="";
+ itens.forEach(function(p){
+  var l=document.createElement("div");l.className="lin";
+  var d=document.createElement("div");d.textContent=p.nome;
+  var s=document.createElement("small");s.textContent=(p.tipo==="professor"?"Professor":"Adulto")+(p.criado?" · "+p.criado.toDate().toLocaleDateString("pt-BR"):"");d.appendChild(s);
+  var b=document.createElement("button");b.textContent=apagar===p.id?"Confirmar apagar":"Apagar";
+  b.onclick=function(){if(apagar===p.id){apagar=null;db.collection("cadastros").doc(p.id).delete()}else{apagar=p.id;desenhar()}};
+  l.appendChild(d);l.appendChild(b);L.appendChild(l);
+ });
+}
+auth.onAuthStateChanged(function(u){
+ $("entrar").classList.toggle("hide",!!u);$("painel").classList.toggle("hide",!u);
+ $("precos").classList.toggle("hide",!u);
+ if(u)db.collection("config").doc("valores").get().then(function(s){var v=s.data();if(v){$("va").value=v.adulto;$("vp").value=v.professor}});
+ if(parar){parar();parar=null}
+ itens=[];$("lista").textContent="";
+ if(u)parar=db.collection("cadastros").where("ano","==",ANO).onSnapshot(function(q){
+  itens=q.docs.map(function(x){return Object.assign({id:x.id},x.data())}).sort(function(a,b){return a.nome.localeCompare(b.nome,"pt-BR")});desenhar();
+ },function(){$("aviso").textContent="Esta conta não tem permissão, ou falta publicar as regras."});
+});
+$("login").onclick=function(){$("msg").textContent="";auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(){$("msg").textContent="Não deu para entrar. Tente de novo pelo Chrome."})};
+$("sair").onclick=function(){auth.signOut()};
+$("copiar").onclick=function(){
+ navigator.clipboard.writeText(itens.map(function(p){return p.nome}).join("\n")).then(function(){$("aviso").textContent="Nomes copiados."},function(){$("aviso").textContent="Não deu para copiar."});
+};
+$("link").onclick=function(){
+ var url=new URL("./",location.href).href;
+ window.open("https://wa.me/?text="+encodeURIComponent("Olá! 📖 Para receber a Lição da Escola Sabatina de "+ANO+", faça seu cadastro aqui: "+url),"_blank");
+};
+</script></body></html>

@@ -1,0 +1,10 @@
+HISTORICO - Cadastro da Licao (so consulta)
+index.html: pessoa se cadastra (nome, adulto/professor) e ve o valor.
+lista.html: so o Gustavo, com login: ver, apagar (com confirmacao), copiar nomes, mandar link.
+config.js: dados do Firebase, ANO e valores (mudar a cada ano).
+Ligacao: GitHub Pages + Firebase (Firestore e login com Google). Projeto Firebase: cadastro-licao (config.js preenchido).
+Decisoes: guardar so nome e tipo; pessoas nao veem a lista.
+Versoes: 26/12/2026 primeira versao.
+- 26/12/2026 (2a): valores de adulto e professor mudam pela lista.html.
+- 26/12/2026 (3a): entrada da lista.html com Google, sem senha nova.
+Pendencias: publicar regras; ativar Google; GitHub Pages; autorizar dominio; app Licoes nao ignora nome repetido ao colar.

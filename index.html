@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lição da Escola Sabatina</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<div id="cad">
+<div class="hero"><div style="font-size:36px">📖</div><h1>Lição da Escola Sabatina</h1><p>Receba o ano todo de <span id="ano"></span></p></div>
+<div class="card">
+ <div id="form">
+  <div class="valor">Valor do ano<b id="valor"></b></div>
+  <label for="nome">Seu nome</label><input id="nome" maxlength="60" autocomplete="name" placeholder="Digite aqui">
+  <div class="tipos"><button type="button" id="adulto" aria-pressed="true">Adulto</button><button type="button" id="professor" aria-pressed="false">Professor</button></div>
+  <button class="pri" id="ir">Quero receber</button>
+  <div class="msg" id="msg" aria-live="polite"></div>
+ </div>
+ <div id="ok" class="hide" style="text-align:center"><div style="font-size:48px">✅</div><h2>Cadastro feito!</h2><p id="quem"></p><button id="outro">Cadastrar outra pessoa</button></div>
+</div></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},tipo="adulto";
+function valor(){$("valor").textContent=(tipo==="adulto"?VALOR_ADULTO:VALOR_PROFESSOR).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+["adulto","professor"].forEach(function(t){$(t).onclick=function(){tipo=t;$("adulto").setAttribute("aria-pressed",t==="adulto");$("professor").setAttribute("aria-pressed",t==="professor");valor()}});
+$("ano").textContent=ANO;valor();
+try{firebase.initializeApp(FIREBASE_CONFIG);firebase.firestore().collection("config").doc("valores").onSnapshot(function(s){var v=s.data();if(v){VALOR_ADULTO=v.adulto;VALOR_PROFESSOR=v.professor;valor()}},function(){})}catch(e){}
+$("outro").onclick=function(){$("nome").value="";$("ok").classList.add("hide");$("form").classList.remove("hide")};
+$("ir").onclick=function(){
+ var n=$("nome").value.trim().replace(/\s+/g," ");
+ if(n.length<2){$("msg").textContent="Digite o seu nome.";return}
+ $("msg").textContent="";$("ir").disabled=true;$("ir").textContent="Enviando...";
+ var fim=function(){$("ir").disabled=false;$("ir").textContent="Quero receber"};
+ var falhou=function(){fim();$("msg").textContent="Não deu para enviar. Confira a internet e tente de novo."};
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  firebase.firestore().collection("cadastros").add({nome:n,tipo:tipo,ano:ANO,criado:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
+   fim();$("quem").textContent=n+", seu nome entrou na lista.";$("form").classList.add("hide");$("ok").classList.remove("hide")},falhou);
+ }catch(e){falhou()}
+};
+</script></body></html>
