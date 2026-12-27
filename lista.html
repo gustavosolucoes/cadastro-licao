@@ -1,36 +1,38 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gerenciar lições</title><link rel="stylesheet" href="estilo.css">
-<style>
-select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
-textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.duo input{min-width:0;padding:10px 6px}
-.quad{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;color:var(--muted)}.quad b{display:block;font-size:18px;color:var(--ink)}
-.pessoa{border-bottom:1px solid var(--line);padding:8px 0}
-.linha{display:flex;align-items:center;gap:5px}.quem{flex:1;min-width:0}
-.nome{border:0;padding:0;text-align:left;display:block;width:100%;overflow-wrap:anywhere}
-.pg{font-size:11px;padding:2px 8px;border-radius:99px;border:0;margin-top:3px;background:#FDECEC;color:#A3262A}.pg.ok{background:#E3F7EE;color:#0B6E46}
-@media (prefers-color-scheme:dark){.pg{background:#3A1719;color:#FFB3B5}.pg.ok{background:#123326;color:#8BE6C0}}
-.tag{font-size:11px;font-weight:700;color:var(--sink)}
-.tri{width:30px;height:30px;padding:0;flex:none;border-radius:8px;font-size:12px;color:var(--muted)}
-.tri.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.mais{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.mais button{padding:6px 10px;font-size:13px}
-.wpp{width:100%;background:#25D366;border-color:#25D366;color:#fff;margin-top:12px}
-.sec{width:100%;margin-top:8px}
-</style></head><body><main>
-<div class="hero"><h1>Gerenciar lições</h1></div>
+<title>Relatório de lições</title><link rel="stylesheet" href="estilo.css"></head><body>
+<main>
+<h1>📖 Relatório de lições</h1>
 <div class="card" id="entrar"><button class="pri" id="login" style="margin-top:0">Entrar com Google</button></div>
 <div class="msg" id="msg" aria-live="polite"></div>
 <div id="painel" class="hide">
  <div class="card hide" id="imp"><b>Trazer meus nomes do app antigo</b><p>Escolha o arquivo <b>meus-dados-licao.json</b>.</p><input type="file" id="arq" accept=".json,application/json"></div>
- <div class="card"><b>Valor do ano (R$)</b><div class="duo"><div><label for="va">Adulto</label><input id="va" type="number" min="0" inputmode="numeric"></div><div><label for="vp">Professor</label><input id="vp" type="number" min="0" inputmode="numeric"></div></div>
-  <b style="display:block;margin-top:12px">Assinatura</b><div class="duo"><div><label for="ini">Início</label><input id="ini" type="date"></div><div><label for="fim">Término</label><input id="fim" type="date"></div></div>
-  <button class="pri" id="salvar">Salvar</button></div>
- <div class="card"><div id="totais"></div><div class="quad" id="quad" style="margin-top:8px"></div></div>
- <div class="card"><div id="lista"></div></div>
- <div class="card"><button class="wpp" id="link" style="margin-top:0">Mandar link de cadastro</button><button class="sec" id="valorz">Mandar o valor no WhatsApp</button></div>
- <div class="card"><label for="cola" style="margin-top:0">Colar nomes (um por linha)</label><textarea id="cola" rows="3"></textarea><button class="pri" id="add">Adicionar</button></div>
- <div class="card"><b>Novo ano</b><p>Zera os 4 trimestres e os pagamentos. Quem não pagou fica com a dívida anotada.</p><div id="novo"></div></div>
+ <h2>LISTA ATUAL</h2>
+ <div class="card"><div class="lista" id="lista"></div></div>
+ <div class="card" id="totais"></div>
+
+ <div id="secNovo" class="hide">
+  <h2>🆕 NOVO ANO</h2>
+  <div class="card"><b>Valor do novo ano (R$)</b>
+   <div class="duo"><div><label for="nva">Adulto</label><input id="nva" type="number" min="0" inputmode="numeric"></div><div><label for="nvp">Professor</label><input id="nvp" type="number" min="0" inputmode="numeric"></div></div>
+   <div class="duo"><div><label for="nini">Início</label><input id="nini" type="date"></div><div><label for="nfim">Término</label><input id="nfim" type="date"></div></div>
+   <button class="pri" id="nsalvar">Salvar</button>
+   <div id="arteNovo"></div>
+   <button class="wpp" id="link">Enviar cadastro no WhatsApp</button></div>
+  <h2>LISTA DO NOVO ANO</h2>
+  <div class="card"><div class="lista" id="listaNova"></div>
+   <label for="um">Adicionar nome na mão</label><input id="um" maxlength="60" placeholder="Nome completo"><button class="sec" id="addUm">Adicionar</button></div>
+  <div class="card" id="fecha"></div>
+ </div>
+
+ <h2>⚙️ GERENCIAMENTO</h2>
+ <div class="card"><b>Valor do ano atual (R$)</b>
+  <div class="duo"><div><label for="va">Adulto</label><input id="va" type="number" min="0" inputmode="numeric"></div><div><label for="vp">Professor</label><input id="vp" type="number" min="0" inputmode="numeric"></div></div>
+  <div class="duo"><div><label for="ini">Início</label><input id="ini" type="date"></div><div><label for="fim">Término</label><input id="fim" type="date"></div></div>
+  <button class="pri" id="salvar">Salvar</button><button class="sec" id="valorz">Mandar o valor no WhatsApp</button></div>
+ <div class="card" id="arteBox"><b>Arte da revista</b><img class="arte hide" id="previa" alt="Arte atual"><button class="sec" id="trocar">Trocar a arte</button><input type="file" id="foto" accept="image/*" class="hide"></div>
+ <div class="card"><label for="cola" style="margin-top:0">Colar nomes na lista atual (um por linha)</label><textarea id="cola" rows="3"></textarea><button class="pri" id="add">Adicionar</button></div>
+ <div class="card" id="abrir"><b>Novo ano</b><p>Abre o cadastro e cria uma segunda lista. A lista atual continua.</p><button class="sec" id="novo">Começar novo ano</button></div>
  <button class="sec" id="sair">Sair</button>
 </div></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -41,109 +43,177 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 var $=function(i){return document.getElementById(i)};
 firebase.initializeApp(FIREBASE_CONFIG);
 var auth=firebase.auth(),db=firebase.firestore();
-var doc=db.collection("gestao").doc("pessoas"),vals=db.collection("config").doc("valores");
-var S=vazio(),abre=null,modo="",conf=null,novoConf=false,parar=[];
-function vazio(){return{valor:VALOR_ADULTO,valorProf:VALOR_PROFESSOR,inicio:"",fim:"",lista:[]}}
-function arruma(d){var s=Object.assign(vazio(),d||{});s.lista=(s.lista||[]).map(function(p){var q=Object.assign({},p);q.tri=q.tri||[!!q.entregue,false,false,false];delete q.entregue;return q});return s}
+var doc=db.collection("gestao").doc("pessoas"),vals=db.collection("config").doc("valores"),arte=db.collection("config").doc("arte");
+var S=vazio(),abre=null,modo="",conf=null,parar=[],publicou=false;
+function vazio(){return{valor:VALOR_ADULTO,valorProf:VALOR_PROFESSOR,inicio:"",fim:"",lista:[],novo:null,pend:{}}}
+function pessoaNova(o){return Object.assign({id:uid(),tipo:"adulto",pago:false,forma:"",tri:[false,false,false,false]},o)}
+function arrumaLista(l){return(l||[]).map(function(p){var q=Object.assign({},p);q.tri=q.tri||[!!q.entregue,false,false,false];delete q.entregue;return q})}
+function arruma(d){var s=Object.assign(vazio(),d||{});s.lista=arrumaLista(s.lista);if(s.novo)s.novo.lista=arrumaLista(s.novo.lista);return s}
 function chave(n){return String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim()}
 function brl(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
-function preco(p){return Number(p.tipo==="professor"?S.valorProf:S.valor)||0}
+function preco(p,t){return Number(p.tipo==="professor"?t.valorProf:t.valor)||0}
 function uid(){return Math.random().toString(36).slice(2,10)}
-function erro(){$("msg").textContent="Não salvou. Confira a internet, a conta e as regras."}
+function acha(l,n){return l.filter(function(p){return chave(p.nome)===chave(n)})[0]}
+/* quanto a pessoa do novo ano ficou devendo na lista atual */
+function divida(s,n){var k=chave(n),v=0;s.lista.forEach(function(p){if(chave(p.nome)===k)v+=(p.pago?0:preco(p,s))+(p.devAnt||0)});return v}
+/* avisos que o membro pode ver ao se cadastrar */
+function avisos(s){var m={};
+ if(s.novo){s.lista.forEach(function(p){var n=acha(s.novo.lista,p.nome);if(n&&n.semAviso)return;var v=divida(s,p.nome);if(v>0)m[encodeURIComponent(chave(p.nome))]=v})}
+ else s.lista.forEach(function(p){if(p.devAnt>0)m[encodeURIComponent(chave(p.nome))]=p.devAnt});
+ return m}
+function publico(s){var t=s.novo||s;return{adulto:Number(t.valor)||0,professor:Number(t.valorProf)||0,inicio:t.inicio||"",fim:t.fim||"",aberto:!!s.novo,ciclo:String((s.novo&&s.novo.ciclo)||ANO)}}
+function grava(t,s){
+ var antes=s.pend||{},agora=avisos(s);
+ Object.keys(antes).forEach(function(k){if(!(k in agora))t.delete(db.collection("pendencias").doc(k))});
+ Object.keys(agora).forEach(function(k){if(antes[k]!==agora[k])t.set(db.collection("pendencias").doc(k),{valor:agora[k]})});
+ s.pend=agora;t.set(doc,JSON.parse(JSON.stringify(s)));t.set(vals,publico(s));
+}
+function erro(){$("msg").textContent="Não salvou. Confira a internet, a conta e as regras novas.";window.scrollTo(0,0)}
 /* toda mudança lê o que está salvo antes de gravar */
-function mudar(fn){$("msg").textContent="";return db.runTransaction(function(t){return t.get(doc).then(function(x){var s=arruma(x.data());fn(s);t.set(doc,JSON.parse(JSON.stringify(s)))})}).catch(erro)}
-function pessoa(id,fn){mudar(function(s){s.lista.forEach(function(p){if(p.id===id)fn(p)})})}
-/* quem se cadastrou entra na lista e sai da fila */
+function mudar(fn){$("msg").textContent="";return db.runTransaction(function(t){return t.get(doc).then(function(x){var s=arruma(x.data());fn(s);grava(t,s)})}).catch(erro)}
 function entrarCadastros(docs){
  db.runTransaction(function(t){
   return Promise.all([t.get(doc)].concat(docs.map(function(d){return t.get(d.ref)}))).then(function(r){
    var s=arruma(r[0].data());
    r.slice(1).forEach(function(c){
     if(!c.exists)return;
-    var d=c.data(),p=s.lista.filter(function(x){return chave(x.nome)===chave(d.nome)})[0];
-    if(!p){p={id:c.id,nome:d.nome,tipo:d.tipo,pago:false,forma:"",tri:[false,false,false,false]};s.lista.push(p)}
-    else if(!p.pago)p.tipo=d.tipo;
+    var d=c.data(),l=s.novo?s.novo.lista:s.lista,p=acha(l,d.nome);
+    if(!p){p=pessoaNova({id:c.id,nome:d.nome,tipo:d.tipo});l.push(p)}else if(!p.pago)p.tipo=d.tipo;
     p.cad=d.ano;t.delete(c.ref);
    });
-   t.set(doc,JSON.parse(JSON.stringify(s)));
+   grava(t,s);
   });
  }).catch(erro);
 }
 function el(tag,cls,txt,click){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(click){e.type="button";e.onclick=click}return e}
-function desenhar(){
- [["va","valor"],["vp","valorProf"],["ini","inicio"],["fim","fim"]].forEach(function(c){if(document.activeElement!==$(c[0]))$(c[0]).value=S[c[1]]});
- var n=S.lista.length,tot=0,rec=0,cad=0;
- S.lista.forEach(function(p){tot+=preco(p);if(p.pago)rec+=preco(p);if(p.cad===ANO)cad++});
- $("totais").textContent=n+" pessoas · "+cad+" se cadastraram para "+ANO+" · Recebido "+brl(rec)+" · Falta "+brl(tot-rec);
- var Q=$("quad");Q.textContent="";
- [0,1,2,3].forEach(function(i){var k=S.lista.filter(function(p){return p.tri[i]}).length,d=el("div",null,(i+1)+"º tri");d.appendChild(el("b",null,k));d.appendChild(el("span",null,"faltam "+(n-k)));Q.appendChild(d)});
- var L=$("lista");L.textContent="";
- if(!n)L.appendChild(el("div",null,"Ninguém na lista ainda."));
- S.lista.slice().sort(function(a,b){return a.pago-b.pago||a.nome.localeCompare(b.nome,"pt-BR")}).forEach(function(p){
-  var box=el("div","pessoa"),lin=el("div","linha"),q=el("div","quem");
-  var abrir=function(m){return function(){var fecha=abre===p.id&&modo===m;abre=fecha?null:p.id;modo=m;conf=null;desenhar()}};
+/* qual: "a" lista atual, "n" lista do novo ano */
+function daLista(s,qual){return qual==="n"?(s.novo?s.novo.lista:[]):s.lista}
+function muda(qual,id,fn){mudar(function(s){daLista(s,qual).forEach(function(p){if(p.id===id)fn(p,s)})})}
+/* botão que pede um segundo toque */
+function certeza(id,texto,pergunta,fazer){return el("button",null,conf===id?pergunta:texto,function(){if(conf!==id){conf=id;desenhar();return}conf=null;fazer()})}
+function lista(qual,L){
+ var t=qual==="n"?S.novo:S,itens=daLista(S,qual);L.textContent="";
+ if(!itens.length){L.appendChild(el("div",null,qual==="n"?"Ninguém se cadastrou ainda.":"Ninguém na lista ainda."));return}
+ itens.slice().sort(function(a,b){return a.pago-b.pago||a.nome.localeCompare(b.nome,"pt-BR")}).forEach(function(p){
+  var k=qual+p.id,box=el("div","pessoa"),lin=el("div","linha"),q=el("div","quem");
+  var abrir=function(m){return function(){var fecha=abre===k&&modo===m;abre=fecha?null:k;modo=m;conf=null;desenhar()}};
   q.appendChild(el("button","nome",p.nome,abrir("nome")));
   q.appendChild(el("button","pg"+(p.pago?" ok":""),p.pago?"Pago"+(p.forma?" · "+p.forma:""):"Devendo",abrir("pg")));
-  if(p.cad===ANO)q.appendChild(el("span","tag"," ✓ cadastrou"));
-  if(p.devAnt>0)q.appendChild(el("span","tag"," + ano ant."));
+  if(p.cad)q.appendChild(el("span","tag"," ✓ cadastrou"));
+  if(qual==="a"&&p.devAnt>0)q.appendChild(el("span","tag"," + ano ant."));
   lin.appendChild(q);
-  p.tri.forEach(function(v,i){var b=el("button","tri"+(v?" on":""),(i+1)+"º",function(){pessoa(p.id,function(x){x.tri[i]=!v})});b.setAttribute("aria-pressed",v);lin.appendChild(b)});
+  p.tri.forEach(function(v,i){var b=el("button","tri"+(v?" on":""),(i+1)+"º",function(){muda(qual,p.id,function(x){x.tri[i]=!v})});b.setAttribute("aria-pressed",v);lin.appendChild(b)});
   box.appendChild(lin);
-  if(abre===p.id){
+  var dv=qual==="n"&&!p.semAviso?divida(S,p.nome):0;
+  if(dv>0){
+   var av=el("div","aviso");av.appendChild(el("b",null,"Deve do ano anterior: "+brl(dv)));
+   var m2=el("div","mais");
+   m2.appendChild(certeza("rec"+k,"Já recebi","Confirmar: recebi",function(){mudar(function(s){s.lista.forEach(function(x){if(chave(x.nome)===chave(p.nome)){x.pago=true;x.devAnt=0}})})}));
+   m2.appendChild(certeza("apa"+k,"Apagar aviso","Confirmar apagar",function(){muda("n",p.id,function(x){x.semAviso=true})}));
+   av.appendChild(m2);box.appendChild(av);
+  }
+  if(abre===k){
    var m=el("div","mais");
    if(modo==="pg"){
-    [["Dinheiro","Dinheiro"],["7me","7me"],["Pix","Pix"],["Pago sem forma",""],["Devendo",null]].forEach(function(o){m.appendChild(el("button",null,o[0],function(){abre=null;pessoa(p.id,function(x){x.pago=o[1]!==null;x.forma=o[1]||""})}))});
+    [["Dinheiro","Dinheiro"],["7me","7me"],["Pix","Pix"],["Pago sem forma",""],["Devendo",null]].forEach(function(o){m.appendChild(el("button",null,o[0],function(){abre=null;muda(qual,p.id,function(x){x.pago=o[1]!==null;x.forma=o[1]||""})}))});
+   }else if(modo==="editar"){
+    var inp=el("input");inp.value=p.nome;inp.maxLength=60;m.appendChild(inp);
+    m.appendChild(el("button",null,"Salvar nome",function(){var v=inp.value.trim().replace(/\s+/g," ");if(!v)return;abre=null;muda(qual,p.id,function(x){x.nome=v})}));
    }else{
-    m.appendChild(el("span",null,brl(preco(p))));
-    var s=el("select");[["adulto","Lição de adulto"],["professor","Lição de professor"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];s.appendChild(op)});
-    s.value=p.tipo==="professor"?"professor":"adulto";s.onchange=function(){var v=s.value;pessoa(p.id,function(x){x.tipo=v})};m.appendChild(s);
-    if(p.devAnt>0)m.appendChild(el("button",null,conf==="ant"?"Confirmar: recebi":"Deve ano anterior "+brl(p.devAnt),function(){if(conf!=="ant"){conf="ant";desenhar();return}conf=null;pessoa(p.id,function(x){x.devAnt=0})}));
-    m.appendChild(el("button",null,conf==="del"?"Confirmar remover":"Remover",function(){if(conf!=="del"){conf="del";desenhar();return}conf=null;abre=null;mudar(function(st){st.lista=st.lista.filter(function(x){return x.id!==p.id})})}));
+    m.appendChild(el("span",null,brl(preco(p,t))));
+    var sel=el("select");[["adulto","Adulto"],["professor","Professor"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];sel.appendChild(op)});
+    sel.value=p.tipo==="professor"?"professor":"adulto";sel.onchange=function(){var v=sel.value;muda(qual,p.id,function(x){x.tipo=v})};m.appendChild(sel);
+    m.appendChild(el("button",null,"Editar nome",function(){modo="editar";desenhar()}));
+    if(qual==="a"&&p.devAnt>0)m.appendChild(certeza("ant"+k,"Deve ano anterior "+brl(p.devAnt)+" · Recebi","Confirmar: recebi",function(){muda("a",p.id,function(x){x.devAnt=0})}));
+    m.appendChild(certeza("del"+k,"Remover","Confirmar remover",function(){abre=null;mudar(function(s){var l=daLista(s,qual),i=l.map(function(x){return x.id}).indexOf(p.id);if(i>=0)l.splice(i,1)})}));
    }
    box.appendChild(m);
   }
   L.appendChild(box);
  });
- var N=$("novo");N.textContent="";
- if(!novoConf)N.appendChild(el("button","sec","Começar novo ano",function(){novoConf=true;desenhar()}));
- else{
-  N.appendChild(el("button","sec","Sim, começar novo ano",function(){novoConf=false;mudar(function(st){
-   if(!st.lista.some(function(p){return p.pago||p.tri.some(Boolean)}))return;
-   st.lista.forEach(function(p){if(!p.pago)p.devAnt=(p.devAnt||0)+(Number(p.tipo==="professor"?st.valorProf:st.valor)||0);p.pago=false;p.forma="";p.tri=[false,false,false,false]})});desenhar()}));
-  N.appendChild(el("button","sec","Cancelar",function(){novoConf=false;desenhar()}));
- }
+}
+function totais(){
+ var T=$("totais"),tot=0,rec=0,n=S.lista.length;T.textContent="";
+ S.lista.forEach(function(p){tot+=preco(p,S);if(p.pago)rec+=preco(p,S)});
+ var d=el("div","duo");[["Recebido",brl(rec)],["Falta receber",brl(tot-rec)]].forEach(function(o){var c=el("div","num");c.appendChild(el("span",null,o[0]));c.appendChild(el("b",null,o[1]));d.appendChild(c)});T.appendChild(d);
+ var Q=el("div","quad");[0,1,2,3].forEach(function(i){var k=S.lista.filter(function(p){return p.tri[i]}).length,c=el("div",null,(i+1)+"º tri");c.appendChild(el("b",null,k));c.appendChild(el("span",null,"faltam "+(n-k)));Q.appendChild(c)});T.appendChild(Q);
+}
+function excluirAntiga(){mudar(function(s){
+ if(!s.novo)return;var N=s.novo;
+ N.lista.forEach(function(p){var v=p.semAviso?0:divida(s,p.nome);if(v>0)p.devAnt=v;else delete p.devAnt;delete p.semAviso});
+ s.valor=N.valor;s.valorProf=N.valorProf;s.inicio=N.inicio;s.fim=N.fim;s.lista=N.lista;s.novo=null})}
+function desenhar(){
+ var campos=[["va",S.valor],["vp",S.valorProf],["ini",S.inicio],["fim",S.fim]];
+ if(S.novo)campos.push(["nva",S.novo.valor],["nvp",S.novo.valorProf],["nini",S.novo.inicio],["nfim",S.novo.fim]);
+ campos.forEach(function(c){if(document.activeElement!==$(c[0]))$(c[0]).value=c[1]});
+ lista("a",$("lista"));totais();
+ $("secNovo").classList.toggle("hide",!S.novo);$("abrir").classList.toggle("hide",!!S.novo);
+ /* a arte fica junto do novo ano quando ele está aberto */
+ if(S.novo)$("arteNovo").appendChild($("arteBox"));else $("abrir").parentNode.insertBefore($("arteBox"),$("cola").parentNode);
+ if(!S.novo)return;
+ lista("n",$("listaNova"));
+ var F=$("fecha");F.textContent="";
+ if(conf==="excluir"){
+  var fora=S.lista.filter(function(p){return divida(S,p.nome)>0&&!acha(S.novo.lista,p.nome)});
+  F.appendChild(el("b",null,"Excluir a lista antiga? Não tem volta."));
+  if(fora.length)F.appendChild(el("p","msg","Estes devem e NÃO se cadastraram. A dívida vai sumir: "+fora.map(function(p){return p.nome+" ("+brl(divida(S,p.nome))+")"}).join(", ")));
+  F.appendChild(el("button","sec","Sim, excluir a antiga",function(){conf=null;excluirAntiga()}));
+ }else F.appendChild(el("button","sec","Excluir lista antiga",function(){conf="excluir";desenhar()}));
+ F.appendChild(el("p",null,"A lista nova sobe para o topo."));
+ if(conf==="cancelar")F.appendChild(el("button","sec","Confirmar: apagar a lista NOVA",function(){conf=null;mudar(function(s){s.novo=null})}));
+ else F.appendChild(el("button","sec",conf==="excluir"?"Voltar":"Cancelar novo ano",function(){conf=conf==="excluir"?null:"cancelar";desenhar()}));
 }
 auth.onAuthStateChanged(function(u){
- parar.forEach(function(f){f()});parar=[];
+ parar.forEach(function(f){f()});parar=[];publicou=false;
  $("entrar").classList.toggle("hide",!!u);$("painel").classList.toggle("hide",!u);
  if(!u){S=vazio();$("lista").textContent="";return}
- parar.push(doc.onSnapshot(function(x){S=arruma(x.data());$("imp").classList.toggle("hide",!!S.importado);desenhar()},function(){$("msg").textContent="Esta conta não tem permissão, ou falta publicar as regras novas."}));
+ parar.push(doc.onSnapshot(function(x){
+  S=arruma(x.data());$("imp").classList.toggle("hide",!!S.importado);desenhar();
+  if(!publicou&&!x.metadata.fromCache){publicou=true;mudar(function(){})}
+ },function(){$("msg").textContent="Esta conta não tem permissão, ou falta publicar as regras novas."}));
+ parar.push(arte.onSnapshot(function(x){var d=x.data(),ok=!!(d&&d.img);if(ok)$("previa").src=d.img;$("previa").classList.toggle("hide",!ok)},function(){}));
  parar.push(db.collection("cadastros").onSnapshot(function(q){if(!q.empty&&!q.metadata.fromCache)entrarCadastros(q.docs)},function(){}));
 });
-$("salvar").onclick=function(){
- var a=Number($("va").value),p=Number($("vp").value),i=$("ini").value,f=$("fim").value;
- if($("va").value===""||$("vp").value===""||a<0||p<0){$("msg").textContent="Preencha os dois valores.";return}
- mudar(function(s){s.valor=a;s.valorProf=p;s.inicio=i;s.fim=f}).then(function(){return vals.set({adulto:a,professor:p})}).then(function(){$("salvar").textContent="Salvo ✓";setTimeout(function(){$("salvar").textContent="Salvar"},2000)},erro);
-};
-$("add").onclick=function(){
- var nomes=$("cola").value.split(/\n/).map(function(x){return x.replace(/^[\s\-\*\d\.\)]+/,"").trim()}).filter(Boolean);
- if(!nomes.length)return;
- mudar(function(s){nomes.forEach(function(n){if(!s.lista.some(function(p){return chave(p.nome)===chave(n)}))s.lista.push({id:uid(),nome:n,tipo:"adulto",pago:false,forma:"",tri:[false,false,false,false]})})}).then(function(){$("cola").value=""});
+function salvo(b){return function(){b.textContent="Salvo ✓";setTimeout(function(){b.textContent="Salvar"},2000)}}
+function ler(a,b,i,f){var x=Number($(a).value),y=Number($(b).value);if($(a).value===""||$(b).value===""||x<0||y<0){$("msg").textContent="Preencha os dois valores.";window.scrollTo(0,0);return null}return{valor:x,valorProf:y,inicio:$(i).value,fim:$(f).value}}
+$("salvar").onclick=function(){var v=ler("va","vp","ini","fim");if(v)mudar(function(s){Object.assign(s,v)}).then(salvo($("salvar")))};
+$("nsalvar").onclick=function(){var v=ler("nva","nvp","nini","nfim");if(v)mudar(function(s){if(s.novo)Object.assign(s.novo,v,{ciclo:(v.inicio||ANO).slice(0,4)})}).then(salvo($("nsalvar")))};
+function somaDia(x,anos,dias){var d=new Date(x+"T12:00:00Z");d.setUTCFullYear(d.getUTCFullYear()+anos);d.setUTCDate(d.getUTCDate()+dias);return d.toISOString().slice(0,10)}
+$("novo").onclick=function(){mudar(function(s){
+ if(s.novo)return;var i=s.fim?somaDia(s.fim,0,1):"",f=i?somaDia(i,1,-1):"";
+ s.novo={valor:s.valor,valorProf:s.valorProf,inicio:i,fim:f,ciclo:(i||ANO).slice(0,4),lista:[]}}).then(function(){$("secNovo").scrollIntoView()})};
+function nomes(qual,txt,campo){
+ var l=txt.split(/\n/).map(function(x){return x.replace(/^[\s\-\*\d\.\)]+/,"").trim()}).filter(Boolean);
+ if(!l.length)return;
+ mudar(function(s){if(qual==="n"&&!s.novo)return;var d=daLista(s,qual);l.forEach(function(n){if(!acha(d,n))d.push(pessoaNova({nome:n}))})}).then(function(){$(campo).value=""});
+}
+$("add").onclick=function(){nomes("a",$("cola").value,"cola")};
+$("addUm").onclick=function(){nomes("n",$("um").value,"um")};
+$("trocar").onclick=function(){$("foto").click()};
+$("foto").onchange=function(){
+ var f=this.files[0];if(!f)return;this.value="";
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){
+  var lado=1100,out="",q=.85;
+  do{var e=Math.min(1,lado/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*e);c.height=Math.round(img.height*e);
+   var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);lado*=.85;q-=.05}while(out.length>700000&&lado>300);
+  URL.revokeObjectURL(url);$("trocar").textContent="Enviando...";
+  arte.set({img:out}).then(function(){$("trocar").textContent="Trocar a arte"},function(){$("trocar").textContent="Trocar a arte";erro()});
+ };
+ img.onerror=function(){$("msg").textContent="Não consegui abrir essa imagem.";window.scrollTo(0,0)};
+ img.src=url;
 };
 $("arq").onchange=function(){
  var f=this.files[0];if(!f)return;
  f.text().then(function(t){
   var d=arruma(JSON.parse(t));
   if(!d.lista.length||!d.lista.every(function(p){return p.nome&&p.id}))throw 0;
-  return mudar(function(s){if(s.lista.some(function(p){return d.lista.some(function(x){return x.id===p.id})}))return;
-   var novos=s.lista;s.valor=d.valor;s.valorProf=d.valorProf;s.inicio=d.inicio;s.fim=d.fim;
-   d.lista.forEach(function(x){novos.forEach(function(p){if(chave(p.nome)===chave(x.nome)&&p.cad){x.cad=p.cad}})});s.importado=true;
-   s.lista=d.lista.concat(novos.filter(function(p){return !d.lista.some(function(x){return chave(x.nome)===chave(p.nome)})}))})
-   .then(function(){return vals.set({adulto:Number(d.valor),professor:Number(d.valorProf)})});
+  return mudar(function(s){if(s.importado)return;var novos=s.lista.filter(function(p){return !acha(d.lista,p.nome)});
+   s.valor=d.valor;s.valorProf=d.valorProf;s.inicio=d.inicio;s.fim=d.fim;s.lista=d.lista.concat(novos);s.importado=true});
  }).catch(function(){$("msg").textContent="Esse arquivo não serve."});
 };
 function zap(t){window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
-$("link").onclick=function(){zap("Olá! 📖 Para receber a Lição da Escola Sabatina, faça seu cadastro aqui: "+new URL("./",location.href).href)};
+$("link").onclick=function(){zap("Olá! 📖 As assinaturas da Lição da Escola Sabatina estão abertas. Faça o seu cadastro aqui: "+new URL("./",location.href).href)};
 $("valorz").onclick=function(){var v=Number(S.valor)===Number(S.valorProf)?brl(S.valor):"adulto "+brl(S.valor)+" · professor "+brl(S.valorProf);zap("Olá! 📖 Valor referente à assinatura da Lição da Escola Sabatina: "+v+".")};
 $("login").onclick=function(){$("msg").textContent="";auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(){$("msg").textContent="Não deu para entrar. Tente pelo Chrome."})};
 $("sair").onclick=function(){auth.signOut()};

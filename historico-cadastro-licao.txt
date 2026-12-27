@@ -9,4 +9,8 @@ Versoes: 26/12/2026 primeira versao.
 - 26/12/2026 (3a): entrada da lista.html com Google, sem senha nova.
 - 26/12/2026 (4a): lista.html vira o painel unico (valor, assinatura, pagamentos, 4 trimestres, novo ano);
   cadastros entram sozinhos na lista (nome igual nao duplica). Dados antigos entram por arquivo, que NAO vai ao GitHub.
+- 27/12/2026 (5a): lista atual no topo; gerenciamento embaixo; novo ano cria segunda lista; excluir antiga sobe a nova;
+  editar nome; arte da revista (guardada no Firebase); cadastro so abre no novo ano, pede nome completo,
+  mostra como pagar (tesoureiro / 7me) e pendencia com versiculo (sem poder apagar).
+  Pendencia visivel para quem digitar o nome (decisao do Gustavo).
 Pendencias: publicar regras; ativar Google; GitHub Pages; autorizar dominio; app Licoes nao ignora nome repetido ao colar.

@@ -1,38 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lição da Escola Sabatina</title><link rel="stylesheet" href="estilo.css"></head><body><main>
-<div id="cad">
-<div class="hero"><div style="font-size:36px">📖</div><h1>Lição da Escola Sabatina</h1><p>Receba o ano todo de <span id="ano"></span></p></div>
-<div class="card">
- <div id="form">
-  <div class="valor">Valor do ano<b id="valor"></b></div>
-  <label for="nome">Seu nome</label><input id="nome" maxlength="60" autocomplete="name" placeholder="Digite aqui">
-  <div class="tipos"><button type="button" id="adulto" aria-pressed="true">Adulto</button><button type="button" id="professor" aria-pressed="false">Professor</button></div>
-  <button class="pri" id="ir">Quero receber</button>
-  <div class="msg" id="msg" aria-live="polite"></div>
+<title>Assinatura da Lição</title><link rel="stylesheet" href="estilo.css"></head><body>
+<main class="membro"><div id="cad">
+<div class="hero"><img id="arte" class="hide" alt="Revista da lição"><div class="emoji" id="emoji">📖</div><h1>Assinatura da Lição</h1><div>Escola Sabatina</div></div>
+<div class="card sobe">
+ <div id="carregando">Carregando...</div>
+ <div id="fechado" class="hide" style="text-align:center">As inscrições ainda não estão abertas.</div>
+ <div id="form" class="hide">
+  <div class="duo"><button type="button" class="op" id="adulto" aria-pressed="true">Adulto<b id="va"></b></button><button type="button" class="op" id="professor" aria-pressed="false">Professor<b id="vp"></b></button></div>
+  <label for="nome">Nome completo</label><input id="nome" maxlength="60" autocomplete="name" placeholder="Nome e sobrenome">
+  <button class="pri" id="ir">Quero a assinatura</button><div class="msg" id="msg" aria-live="polite"></div>
  </div>
- <div id="ok" class="hide" style="text-align:center"><div style="font-size:48px">✅</div><h2>Cadastro feito!</h2><p id="quem"></p><button id="outro">Cadastrar outra pessoa</button></div>
+ <div id="ok" class="hide">
+  <div style="text-align:center"><div style="font-size:42px">✅</div><h2 style="margin-top:0;font-size:19px">Assinatura registrada!</h2></div>
+  <div id="dados"></div>
+  <div class="pagar"><b>Como pagar</b><p>💵 <b>Dinheiro:</b> procure o tesoureiro.</p><p>📱 <b>7me:</b> em <b>Departamentos</b>, escolha <b>Escola Sabatina</b>.</p><div class="avise">Depois de pagar, avise o tesoureiro para dar baixa.</div></div>
+  <div class="aviso hide" id="pend"></div>
+  <button class="sec" id="outro">Cadastrar outra pessoa</button>
+ </div>
 </div></div></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script>
-var $=function(i){return document.getElementById(i)},tipo="adulto";
-function valor(){$("valor").textContent=(tipo==="adulto"?VALOR_ADULTO:VALOR_PROFESSOR).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
-["adulto","professor"].forEach(function(t){$(t).onclick=function(){tipo=t;$("adulto").setAttribute("aria-pressed",t==="adulto");$("professor").setAttribute("aria-pressed",t==="professor");valor()}});
-$("ano").textContent=ANO;valor();
-try{firebase.initializeApp(FIREBASE_CONFIG);firebase.firestore().collection("config").doc("valores").onSnapshot(function(s){var v=s.data();if(v){VALOR_ADULTO=v.adulto;VALOR_PROFESSOR=v.professor;valor()}},function(){})}catch(e){}
-$("outro").onclick=function(){$("nome").value="";$("ok").classList.add("hide");$("form").classList.remove("hide")};
+var $=function(i){return document.getElementById(i)},tipo="adulto",C=null,enviado=false;
+var VERSOS=[["Portanto, dai a cada um o que deveis.","Romanos 13:7"],["A ninguém devais coisa alguma, a não ser o amor com que vos ameis uns aos outros.","Romanos 13:8"],["Não digas ao teu próximo: Vai, e torna, e amanhã to darei: tendo-o tu contigo.","Provérbios 3:28"]];
+function brl(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function chave(n){return encodeURIComponent(String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim())}
+function data(x){return x?x.split("-").reverse().join("/"):""}
+function mostra(q){["carregando","fechado","form","ok"].forEach(function(i){$(i).classList.toggle("hide",i!==q)})}
+["adulto","professor"].forEach(function(t){$(t).onclick=function(){tipo=t;$("adulto").setAttribute("aria-pressed",t==="adulto");$("professor").setAttribute("aria-pressed",t==="professor")}});
+firebase.initializeApp(FIREBASE_CONFIG);
+var db=firebase.firestore();
+db.collection("config").doc("valores").onSnapshot(function(s){
+ C=s.data()||{};$("va").textContent=brl(C.adulto);$("vp").textContent=brl(C.professor);
+ if(!enviado)mostra(C.aberto?"form":"fechado");
+},function(){$("carregando").textContent="Não deu para abrir. Confira a internet."});
+db.collection("config").doc("arte").onSnapshot(function(s){var d=s.data(),ok=!!(d&&d.img&&d.img.indexOf("data:image/")===0);if(ok)$("arte").src=d.img;$("arte").classList.toggle("hide",!ok);$("emoji").classList.toggle("hide",ok)},function(){});
+function linha(r,v){var d=document.createElement("div");d.className="dado";var a=document.createElement("span");a.textContent=r;var b=document.createElement("b");b.textContent=v;d.appendChild(a);d.appendChild(b);$("dados").appendChild(d)}
+function pronto(n){
+ enviado=true;$("dados").textContent="";$("pend").classList.add("hide");
+ linha("Nome",n);linha("Lição",tipo==="professor"?"Professor":"Adulto");linha("Valor do ano",brl(tipo==="professor"?C.professor:C.adulto));
+ if(C.inicio&&C.fim)linha("Período",data(C.inicio)+" a "+data(C.fim));
+ linha("Pagamento","A pagar");mostra("ok");
+ db.collection("pendencias").doc(chave(n)).get().then(function(s){
+  var d=s.data();if(!d||!(d.valor>0))return;
+  var v=VERSOS[Math.floor(Math.random()*VERSOS.length)],P=$("pend");P.textContent="";
+  var a=document.createElement("b");a.textContent="Pendente do ano anterior: "+brl(d.valor);
+  var t=document.createElement("p");t.textContent="“"+v[0]+"”";t.style.fontStyle="italic";
+  var r=document.createElement("b");r.textContent=v[1];
+  P.appendChild(a);P.appendChild(t);P.appendChild(r);P.classList.remove("hide");
+ }).catch(function(){});
+}
+$("outro").onclick=function(){enviado=false;$("nome").value="";mostra(C.aberto?"form":"fechado")};
 $("ir").onclick=function(){
  var n=$("nome").value.trim().replace(/\s+/g," ");
- if(n.length<2){$("msg").textContent="Digite o seu nome.";return}
+ n=n.toLocaleLowerCase("pt-BR").split(" ").map(function(x,i){return i&&/^(da|de|do|das|dos|e)$/.test(x)?x:x.charAt(0).toLocaleUpperCase("pt-BR")+x.slice(1)}).join(" ");
+ if(n.split(" ").filter(function(x){return x.length>1}).length<2){$("msg").textContent="Digite o nome completo (nome e sobrenome).";return}
  $("msg").textContent="";$("ir").disabled=true;$("ir").textContent="Enviando...";
- var fim=function(){$("ir").disabled=false;$("ir").textContent="Quero receber"};
- var falhou=function(){fim();$("msg").textContent="Não deu para enviar. Confira a internet e tente de novo."};
- try{
-  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
-  firebase.firestore().collection("cadastros").add({nome:n,tipo:tipo,ano:ANO,criado:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
-   fim();$("quem").textContent=n+", seu nome entrou na lista.";$("form").classList.add("hide");$("ok").classList.remove("hide")},falhou);
- }catch(e){falhou()}
+ var fim=function(){$("ir").disabled=false;$("ir").textContent="Quero a assinatura"};
+ db.collection("cadastros").add({nome:n,tipo:tipo,ano:String(C.ciclo||ANO),criado:firebase.firestore.FieldValue.serverTimestamp()})
+  .then(function(){fim();pronto(n)},function(){fim();$("msg").textContent="Não deu para enviar. Confira a internet e tente de novo."});
 };
 </script></body></html>
