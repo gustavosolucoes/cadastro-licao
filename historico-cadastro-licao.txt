@@ -7,4 +7,6 @@ Decisoes: guardar so nome e tipo; pessoas nao veem a lista.
 Versoes: 26/12/2026 primeira versao.
 - 26/12/2026 (2a): valores de adulto e professor mudam pela lista.html.
 - 26/12/2026 (3a): entrada da lista.html com Google, sem senha nova.
+- 26/12/2026 (4a): lista.html vira o painel unico (valor, assinatura, pagamentos, 4 trimestres, novo ano);
+  cadastros entram sozinhos na lista (nome igual nao duplica). Dados antigos entram por arquivo, que NAO vai ao GitHub.
 Pendencias: publicar regras; ativar Google; GitHub Pages; autorizar dominio; app Licoes nao ignora nome repetido ao colar.
