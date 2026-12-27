@@ -80,6 +80,7 @@ header{display:flex;justify-content:space-between;align-items:center}header butt
  <div id="carregando">Carregando...</div>
  <div id="fechado" class="hide" style="text-align:center">As inscrições ainda não estão abertas.</div>
  <div id="form" class="hide">
+  <div class="avise hide" id="periodo" style="text-align:center;margin-bottom:10px">🗓️ Período da assinatura<br><span id="per" style="font-size:18px"></span><br><small>Você recebe a lição dos 4 trimestres</small></div>
   <div class="duo"><button type="button" class="op" id="adulto" aria-pressed="true">Adulto<b id="mva"></b></button><button type="button" class="op" id="professor" aria-pressed="false">Professor<b id="mvp"></b></button></div>
   <label for="nome">Nome completo</label><input id="nome" maxlength="60" autocomplete="name" placeholder="Nome e sobrenome">
   <button class="pri" id="ir">Quero a assinatura</button><div class="msg" id="msgm" aria-live="polite"></div>
@@ -87,8 +88,9 @@ header{display:flex;justify-content:space-between;align-items:center}header butt
  <div id="ok" class="hide">
   <div style="text-align:center"><div style="font-size:42px">✅</div><h2 style="margin-top:0;font-size:19px">Assinatura registrada!</h2></div>
   <div id="dados"></div>
-  <div class="pagar"><b>Como pagar</b><p>💵 <b>Dinheiro:</b> procure o tesoureiro.</p><p>📱 <b>7me:</b> em <b>Departamentos</b>, escolha <b>Escola Sabatina</b>.</p><div class="avise">Depois de pagar, avise o tesoureiro para dar baixa.</div></div>
   <div class="aviso hide" id="pend"></div>
+  
+  <div class="pagar"><b>Como pagar</b><p>💵 Dinheiro: com o <b>tesoureiro</b>.</p><a class="sec" href="https://7me.app/71/cgl5rq" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#1F53A0;color:#fff;border-radius:12px;padding:12px;font-weight:700">📱 Pagar pelo 7me</a><p style="text-align:center">Depois avise o tesoureiro.</p></div>
   <button class="sec" id="outro">Cadastrar outra pessoa</button>
  </div>
 </div></div><button class="entrar" id="entrar">Sou o responsável</button></main>
@@ -140,30 +142,31 @@ var $=function(i){return document.getElementById(i)};
 firebase.initializeApp(FIREBASE_CONFIG);
 var auth=firebase.auth(),db=firebase.firestore();
 var tipo="adulto",C=null,enviado=false,ligado=false;
-var VERSOS=[["Portanto, dai a cada um o que deveis.","Romanos 13:7"],["A ninguém devais coisa alguma, a não ser o amor com que vos ameis uns aos outros.","Romanos 13:8"],["Não digas ao teu próximo: Vai, e torna, e amanhã to darei: tendo-o tu contigo.","Provérbios 3:28"]];
+var VERSOS=[["Mas faça-se tudo decentemente e com ordem.","1 Coríntios 14:40"],["Zelamos do que é honesto, não só diante do Senhor, mas também diante dos homens.","2 Coríntios 8:21"]];
 function data(x){return x?x.split("-").reverse().join("/"):""}
 function mostra(q){["carregando","fechado","form","ok"].forEach(function(i){$(i).classList.toggle("hide",i!==q)})}
 ["adulto","professor"].forEach(function(t){$(t).onclick=function(){tipo=t;$("adulto").setAttribute("aria-pressed",t==="adulto");$("professor").setAttribute("aria-pressed",t==="professor")}});
 function ligaMembro(){
 if(ligado)return;ligado=true;
 db.collection("config").doc("valores").onSnapshot(function(s){
- C=s.data()||{};$("mva").textContent=brl(C.adulto);$("mvp").textContent=brl(C.professor);
+ C=s.data()||{};var tem=!!(C.inicio&&C.fim);$("periodo").classList.toggle("hide",!tem);if(tem)$("per").textContent=data(C.inicio)+" a "+data(C.fim);$("mva").textContent=brl(C.adulto);$("mvp").textContent=brl(C.professor);
  if(!enviado)mostra(C.aberto?"form":"fechado");
 },function(){$("carregando").textContent="Não deu para abrir. Confira a internet."});
 db.collection("config").doc("arte").onSnapshot(function(s){var d=s.data(),ok=!!(d&&d.img&&d.img.indexOf("data:image/")===0);if(ok)$("arte").src=d.img;$("arte").classList.toggle("hide",!ok);$("emoji").classList.toggle("hide",ok)},function(){});
 function linha(r,v){var d=document.createElement("div");d.className="dado";var a=document.createElement("span");a.textContent=r;var b=document.createElement("b");b.textContent=v;d.appendChild(a);d.appendChild(b);$("dados").appendChild(d)}
 var pronto=function(n){
  enviado=true;$("dados").textContent="";$("pend").classList.add("hide");
- linha("Nome",n);linha("Lição",tipo==="professor"?"Professor":"Adulto");linha("Valor do ano",brl(tipo==="professor"?C.professor:C.adulto));
- if(C.inicio&&C.fim)linha("Período",data(C.inicio)+" a "+data(C.fim));
- linha("Pagamento","A pagar");mostra("ok");
+ var r=$("dados");r.style.textAlign="center";
+ [["b",n],["div",(tipo==="professor"?"Professor":"Adulto")+" · "+brl(tipo==="professor"?C.professor:C.adulto)],["div",C.inicio&&C.fim?data(C.inicio)+" a "+data(C.fim):""]].forEach(function(o){var e=document.createElement(o[0]);e.textContent=o[1];e.style.display="block";r.appendChild(e)});
+ mostra("ok");
  db.collection("pendencias").doc(encodeURIComponent(chave(n))).get().then(function(s){
   var d=s.data();if(!d||!(d.valor>0))return;
   var v=VERSOS[Math.floor(Math.random()*VERSOS.length)],P=$("pend");P.textContent="";
-  var a=document.createElement("b");a.textContent="Pendente do ano anterior: "+brl(d.valor);
+  var a=document.createElement("b");a.textContent="⚠️ Sua assinatura anterior ficou pendente: "+brl(d.valor);a.style.fontSize="17px";a.style.display="block";
+  var q=document.createElement("p");q.textContent="Procure o tesoureiro para acertar.";q.style.fontWeight="700";
   var t=document.createElement("p");t.textContent="“"+v[0]+"”";t.style.fontStyle="italic";
   var r=document.createElement("b");r.textContent=v[1];
-  P.appendChild(a);P.appendChild(t);P.appendChild(r);P.classList.remove("hide");
+  P.appendChild(a);P.appendChild(q);P.appendChild(t);P.appendChild(r);P.classList.remove("hide");
  }).catch(function(){});
 };
 $("outro").onclick=function(){enviado=false;$("nome").value="";mostra(C.aberto?"form":"fechado")};

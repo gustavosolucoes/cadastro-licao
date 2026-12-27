@@ -13,4 +13,10 @@ Versoes: 26/12/2026 primeira versao.
   editar nome; arte da revista (guardada no Firebase); cadastro so abre no novo ano, pede nome completo,
   mostra como pagar (tesoureiro / 7me) e pendencia com versiculo (sem poder apagar).
   Pendencia visivel para quem digitar o nome (decisao do Gustavo).
+- 27/12/2026 (6): UM HTML SO (index.html), um link, um login. Visual do app do Claude. Abas Lista e Gerenciar.
+  Link dos membros: endereco do site + ?assinar. lista.html, estilo.css e config.js nao sao mais usados.
+  O app do Claude nao deve mais ser usado (so copia de seguranca).
+- 27/12/2026 (7): tela do membro: periodo antes de cadastrar; resumo curto; aviso de pendencia ANTES de "Como pagar"
+  (procurar o tesoureiro + versiculo leve: 1Co 14:40 / 2Co 8:21); botao "Pagar pelo 7me" = https://7me.app/71/cgl5rq
+  (link do QR code oficial da Escola Sabatina de Sao Geraldo do Baixio). Nao escrever frases que envergonhem.
 Pendencias: publicar regras; ativar Google; GitHub Pages; autorizar dominio; app Licoes nao ignora nome repetido ao colar.
