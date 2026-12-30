@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Lições da Igreja</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#6D4AFF"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -72,6 +72,15 @@ header{display:flex;justify-content:space-between;align-items:center}header butt
  .stats{grid-template-columns:repeat(4,1fr)}
  #aba-gerenciar:not(.hide){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
 }
+html.cel main.membro{max-width:420px;margin:0 auto}
+html.cel main.membro #cad{display:block}
+html.cel main.membro .hero{border-radius:22px 22px 0 0;padding-bottom:40px}
+html.cel main.membro .sobe{margin-top:-24px}
+html.cel #painel{max-width:420px;margin:0 auto}
+html.cel #painel .stats{grid-template-columns:1fr 1fr}
+html.cel #painel .lista{display:block}
+html.cel #aba-gerenciar:not(.hide){display:block}
+@media (pointer:coarse){html,body{touch-action:pan-x pan-y}}
 </style></head><body>
 <main id="inicio">Carregando...</main>
 <div class="msg" id="msg" style="text-align:center" aria-live="polite"></div>
@@ -375,4 +384,8 @@ auth.onAuthStateChanged(function(u){
  $("entrar").classList.toggle("hide",soMembro);
  if(painel)ligaPainel(u);else{ligaPainel(null);ligaMembro()}
 });
-</script></body></html>
+</script><script>
+/* celular que abre como computador: volta para o formato de celular */
+(function(){function a(){var c=matchMedia("(pointer:coarse)").matches&&innerHeight>innerWidth&&innerWidth>600;document.documentElement.classList.toggle("cel",c);["membro","painel"].forEach(function(i){document.getElementById(i).style.zoom=c?innerWidth/420:""})}a();addEventListener("resize",a)})();
+</script>
+</body></html>
