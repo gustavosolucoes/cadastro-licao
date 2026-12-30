@@ -80,7 +80,7 @@ html.cel #painel{max-width:420px;margin:0 auto}
 html.cel #painel .stats{grid-template-columns:1fr 1fr}
 html.cel #painel .lista{display:block}
 html.cel #aba-gerenciar:not(.hide){display:block}
-@media (pointer:coarse){html,body{touch-action:pan-x pan-y}}
+html.cel,html.cel body{touch-action:pan-x pan-y}
 </style></head><body>
 <main id="inicio">Carregando...</main>
 <div class="msg" id="msg" style="text-align:center" aria-live="polite"></div>
@@ -386,6 +386,7 @@ auth.onAuthStateChanged(function(u){
 });
 </script><script>
 /* celular que abre como computador: volta para o formato de celular */
-(function(){function a(){var c=matchMedia("(pointer:coarse)").matches&&innerHeight>innerWidth&&innerWidth>600;document.documentElement.classList.toggle("cel",c);["membro","painel"].forEach(function(i){document.getElementById(i).style.zoom=c?innerWidth/420:""})}a();addEventListener("resize",a)})();
+(function(){function a(){var c=navigator.maxTouchPoints>0&&innerHeight>innerWidth&&innerWidth>600;document.documentElement.classList.toggle("cel",c);["membro","painel"].forEach(function(i){document.getElementById(i).style.zoom=c?innerWidth/420:""})}a();addEventListener("resize",a)})();
 </script>
+<div style="text-align:center;font-size:11px;opacity:.5;padding:8px">versão 10</div>
 </body></html>
